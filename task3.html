@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 3: Event Propagation Demo</title>
+    <style>
+        .box {
+            padding: 20px;
+            margin: 10px;
+            border: 2px solid #333;
+        }
+        #grandparent { background-color: red }
+        #parent { background-color: orange; }
+        #child { background-color: yellow; }
+        #controls { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>Event Propagation Demo</h1>
+    <p>Open your browser console (F12) to watch the bubbling action when clicking the elements below.</p>
+
+    <div id="grandparent" class="box">
+        Grandparent Div
+        <div id="parent" class="box">
+            Parent Div
+            <div id="child" class="box">
+                Child Div
+            </div>
+        </div>
+    </div>
+
+    <div id="controls">
+        <button id="stop-prop-btn">Click with stopPropagation()</button>
+    </div>
+
+    <script>
+        const grandparent = document.getElementById('grandparent');
+        const parent = document.getElementById('parent');
+        const child = document.getElementById('child');
+        const stopPropBtn = document.getElementById('stop-prop-btn');
+
+        // --- Standard Bubbling Listeners ---
+        grandparent.addEventListener('click', () => {
+            console.log('⚡ Grandparent clicked (Bubbling phase)');
+        });
+
+        parent.addEventListener('click', () => {
+            console.log('⚡ Parent clicked (Bubbling phase)');
+        });
+
+        child.addEventListener('click', () => {
+            console.log('⚡ Child clicked (Bubbling phase)');
+        });
+
+        // --- Stop Propagation Button Implementation ---
+        stopPropBtn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            console.log('🛑 Button clicked. stopPropagation() called.');
+            
+            /* CODE COMMENT EXPLANATION:
+               By calling event.stopPropagation(), we tell the browser's event engine 
+               to halt the event journey immediately right here. Without it, the click 
+               on this button would bubble up and also trigger any click listeners 
+               attached to its ancestors (like #controls or the body element if they existed). 
+               Calling it cuts the chain completely, isolating the interaction.
+            */
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 1: DOM Explorer</title>
+</head>
+<body>
+
+    <h1 id="main-heading">Original Heading Text</h1>
+    <p class="text-content">This is the first paragraph.</p>
+    <p class="text-content">This is the second paragraph.</p>
+    <button id="action-btn">Click Me</button>
+
+    <script>
+        // --- 1. Select Elements and Log to Console ---
+        const heading = document.getElementById('main-heading');
+        const paragraphs = document.querySelectorAll('.text-content');
+        const button = document.getElementById('action-btn');
+
+        console.log('Selected Heading:', heading);
+        console.log('Selected Paragraphs:', paragraphs);
+        console.log('Selected Button:', button);
+
+        // --- 2. Change Heading Text on Page Load ---
+        window.addEventListener('DOMContentLoaded', () => {
+            heading.textContent = 'Welcome to the DOM Explorer!';
+        });
+
+        // --- 3. Add New Paragraph on Button Click ---
+        button.addEventListener('click', () => {
+            const newParagraph = document.createElement('p');
+            newParagraph.textContent = 'This paragraph was dynamically added by clicking the button!';
+            document.body.appendChild(newParagraph);
+        });
+    </script>
+</body>
+</html>
